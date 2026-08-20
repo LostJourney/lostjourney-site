@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import profileImg from '../resources/profile.png';
 
 const PAGES = [
   { num: '1', href: '/', label: 'Home' },
-  { num: '2', href: '/about', label: 'About' },
+  { num: '2', href: '/about', label: 'About me' },
   { num: '3', href: '/projects', label: 'Projects' },
   { num: '4', href: '/log', label: 'Log' },
   { num: '5', href: '/links', label: 'Links' },
@@ -19,7 +21,17 @@ export default function Nav() {
       {/* 데스크톱 사이드바 */}
       <aside className="sidebar">
         <div>
-          <Link href="/" className="brand mono">LostJourney</Link>
+          <div className="brand-row">
+            <Image
+              src={profileImg}
+              alt="프로필 사진"
+              className="brand-avatar"
+              width={40}
+              height={40}
+              priority
+            />
+            <Link href="/" className="brand mono">LostJourney</Link>
+          </div>
           <div className="brand-tag">// 배우고, 만들고, 기록합니다</div>
           <ul className="nav-list">
             {PAGES.map((p) => {
@@ -40,7 +52,16 @@ export default function Nav() {
 
       {/* 모바일 상단 바 */}
       <div className="topbar">
-        <Link href="/" className="brand mono">LostJourney</Link>
+        <div className="brand-row">
+          <Image
+            src={profileImg}
+            alt="프로필 사진"
+            className="brand-avatar brand-avatar-sm"
+            width={28}
+            height={28}
+          />
+          <Link href="/" className="brand mono">LostJourney</Link>
+        </div>
         <nav className="topbar-nav">
           {PAGES.map((p) => (
             <Link key={p.href} href={p.href}>
