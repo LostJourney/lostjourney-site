@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <>
-      <div className="eyebrow">// README</div>
+      <div className="eyebrow">README</div>
       <h1>안녕하세요, LostJourney입니다</h1>
       <p>
         컴퓨터공학을 공부하며 자료구조와 운영체제 같은 기초를 다지고, 그 사이사이 Flutter로
