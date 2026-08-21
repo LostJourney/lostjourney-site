@@ -13,6 +13,7 @@ export default function Home() {
       <hr className="section-divider" />
 
       <div className="eyebrow">Recent log</div>
+      <h2>최근 작업 기록</h2>
 
       <div className="log-entry">
         <div className="log-meta">
@@ -38,7 +39,7 @@ export default function Home() {
 
       <hr className="section-divider" />
 
-      <div className="eyebrow">// Featured work</div>
+      <div className="eyebrow">Featured work</div>
       <h2>To-Do Quest</h2>
       <p className="project-desc">
         할 일 관리를 RPG 퀘스트로 바꾸는 Flutter 앱. 일간·주간·월간 퀘스트와 EXP·골드
@@ -50,7 +51,7 @@ export default function Home() {
 
       <hr className="section-divider" />
 
-      <div className="eyebrow">// Elsewhere</div>
+      <div className="eyebrow">Elsewhere</div>
       <p>
         <Link href="/links">유튜브 · 블로그 · 그 외 링크 모음 →</Link>
       </p>
