@@ -101,7 +101,9 @@ p { margin: 0 0 16px; }
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   color: var(--muted);
-  margin-bottom: 40px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
 }
 
 .nav-list {
@@ -370,9 +372,28 @@ p { margin: 0 0 16px; }
 }
 .link-row:hover { color: var(--accent-blue); text-decoration: none; }
 
+.link-row-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.link-symbol {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
 .link-row .name { font-weight: 600; font-size: 16px; }
 .link-row .sub { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--muted); }
-.link-row .arrow { font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+.link-row .arrow { font-family: 'JetBrains Mono', monospace; color: var(--muted); flex-shrink: 0; }
 
 /* ===== Tags list (about page) ===== */
 .tag-list {

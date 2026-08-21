@@ -3,22 +3,16 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <>
-      <div className="eyebrow">README</div>
-      <h1>안녕하세요, LostJourney입니다</h1>
+      <div className="eyebrow">HOME</div>
+      <h1>안녕하세요! LostJourney입니다</h1>
       <p>
-        컴퓨터공학을 공부하며 자료구조와 운영체제 같은 기초를 다지고, 그 사이사이 Flutter로
-        직접 앱을 만들어보는 학생 개발자입니다. 게임 디자인처럼 &lsquo;재미&rsquo;가 들어간
-        무언가를 만드는 것, 그리고 배운 것을 나만의 방식으로 정리해두는 것을 좋아합니다.
-      </p>
-      <p>
+        주니어 게임 개발자 지망생입니다.<br />
         이 사이트는 제가 무엇을 만들고 있고, 무엇을 배우고 있는지 기록하는 공간입니다.
-        업데이트가 생길 때마다 아래 로그에 소프트웨어 릴리즈처럼 남겨두고 있어요.
       </p>
 
       <hr className="section-divider" />
 
-      <div className="eyebrow">// Recent log</div>
-      <h2>최근 업데이트</h2>
+      <div className="eyebrow">Recent log</div>
 
       <div className="log-entry">
         <div className="log-meta">

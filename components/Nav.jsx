@@ -32,7 +32,7 @@ export default function Nav() {
             />
             <Link href="/" className="brand mono">LostJourney</Link>
           </div>
-          <div className="brand-tag">// 배우고, 만들고, 기록합니다</div>
+          <div className="brand-tag">"Learn, Create, Dream"</div>
           <ul className="nav-list">
             {PAGES.map((p) => {
               const active = pathname === p.href;
