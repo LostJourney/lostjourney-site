@@ -36,7 +36,6 @@ export default function LinksPage() {
   return (
     <>
       <div className="eyebrow">Links</div>
-      <h1>다른 곳에서도 만나보세요</h1>
 
       <ul className="link-list">
         <li>
