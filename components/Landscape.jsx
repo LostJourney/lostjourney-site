@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Atmosphere from './Atmosphere';
 import { usePathname } from 'next/navigation';
 import home from '../resources/sky.png';
 import about from '../resources/about.png';
@@ -16,6 +17,7 @@ export default function Landscape() {
     <div key={section} className="vista" data-scene={section} aria-hidden="true">
       <Image src={landscapes[section] || home} alt="" priority fill
         sizes="(max-width: 820px) 100vw, calc(100vw - 248px)" />
+      <Atmosphere section={section} />
     </div>
   );
 }

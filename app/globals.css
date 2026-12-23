@@ -531,7 +531,8 @@ p { margin: 0 0 16px; }
 .main { min-width:0; max-width:none; padding:0 0 80px; position:relative; }
 .content { width: min(var(--max-w), 88%); margin:auto; padding-top:36px; word-break:keep-all; overflow-wrap:anywhere; }
 .vista { height: clamp(138px,16vw,230px); position:relative; overflow:hidden; }
-.vista img { object-fit:cover; object-position:66% 58%; }
+.vista img { object-fit:cover; object-position:var(--scene-x) var(--scene-y); }
+.vista { container-type:size; --scene-x:66%; --scene-y:58%; }
 .vista::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 75%,var(--paper)); }
 .main:has(.welcome) .vista { position:absolute; inset:0 0 auto; height:100%; max-height:clamp(360px,32vw,510px); }
 .main:has(.welcome) .vista::after { background:linear-gradient(transparent 89%,var(--paper)),linear-gradient(90deg,#143c5dc7,#143c5d88 46%,transparent 75%); }
@@ -574,7 +575,7 @@ p { margin: 0 0 16px; }
   .content { width:90%; }
 }
 @media (max-width:600px) {
-  .main:has(.welcome) .vista img { object-position:73% center; }
+  .main:has(.welcome) .vista { --scene-x:73%; --scene-y:50%; }
   .main:has(.welcome) .vista::after { background:linear-gradient(90deg,#163f60c9,#163f6085 59%,#163f601a),linear-gradient(0deg,#17314455,transparent); }
   .welcome h1 { font-size:clamp(44px,13vw,62px); }
   .welcome p { font-size:15px; max-width:70%; }
@@ -585,10 +586,10 @@ p { margin: 0 0 16px; }
   .section-title { margin-top:26px; }
   .section-title a { font-size:13px; }
 }
-.vista[data-scene="about"] img { object-position: 77% 62%; }
-.vista[data-scene="links"] img { object-position: 74% 46%; }
-.vista[data-scene="projects"] img { object-position: 52% 51%; }
-.vista[data-scene="log"] img { object-position: 63% 59%; }
+.vista[data-scene="about"] { --scene-x:77%; --scene-y:62%; }
+.vista[data-scene="links"] { --scene-x:74%; --scene-y:46%; }
+.vista[data-scene="projects"] { --scene-x:52%; --scene-y:51%; }
+.vista[data-scene="log"] { --scene-x:63%; --scene-y:59%; }
 .route { margin:42px 0 0 10px; }
 .route section { position:relative; padding:0 0 52px 32px; scroll-margin-top:110px; }
 .route section:not(:last-child)::before { content:''; position:absolute; top:25px; bottom:5px; left:0; border-left:2px dotted #dfc590; }
