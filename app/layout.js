@@ -1,6 +1,7 @@
 import './globals.css';
 import Nav from '../components/Nav';
 import Landscape from '../components/Landscape';
+import PageMotion from '../components/PageMotion';
 
 export const metadata = {
   title: 'LostJourney',
@@ -15,7 +16,7 @@ export default function RootLayout({ children }) {
           <Nav />
           <main className="main">
             <Landscape />
-            <div className="content">{children}</div>
+            <PageMotion>{children}</PageMotion>
           </main>
         </div>
       </body>

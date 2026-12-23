@@ -13,7 +13,7 @@ const landscapes = { about, projects, log, links };
 export default function Landscape() {
   const section = usePathname().split('/')[1];
   return (
-    <div className="vista" data-scene={section} aria-hidden="true">
+    <div key={section} className="vista" data-scene={section} aria-hidden="true">
       <Image src={landscapes[section] || home} alt="" priority fill
         sizes="(max-width: 820px) 100vw, calc(100vw - 248px)" />
     </div>

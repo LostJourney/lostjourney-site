@@ -574,3 +574,42 @@ p { margin: 0 0 16px; }
   .postcards { grid-template-columns:1fr; gap:28px; }
   .milestone { grid-template-columns:1fr; gap:4px; }
 }
+
+/* Gentle page entrances and navigation feedback */
+@keyframes landscape-in {
+  from { opacity: .45; filter: brightness(1.18); }
+}
+@keyframes drift-in {
+  from { opacity: 0; translate: 0 22px; }
+}
+@keyframes star-glow {
+  from, to { color: #ac7223; text-shadow: 0 0 9px #f3b64400; }
+  50% { color: #d88a12; text-shadow: 0 0 9px #f3b644; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vista { animation: landscape-in .65s ease-out; }
+  .content { animation: drift-in .42s ease-out; }
+  .awaiting-entry:not(:focus-within) { opacity: 0; }
+  .arriving {
+    animation: drift-in .72s cubic-bezier(.22,.7,.3,1) var(--arrival-delay) backwards;
+  }
+  .arriving:focus-within {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  .nav-list a.active::after { animation: star-glow 3.6s ease-in-out infinite; }
+  .nav-list a, .nav-list svg, .shortcut, .topbar-nav a {
+    transition: background-color .25s, box-shadow .25s, color .25s, translate .25s;
+  }
+  .nav-list a:is(:hover,:focus-visible) {
+    box-shadow: inset 0 0 24px #ffdc884d;
+    color: #164862;
+  }
+  .nav-list a:is(:hover,:focus-visible) svg { translate: 3px 0; }
+  .shortcut:is(:hover,:focus-visible) { translate: 0 -3px; }
+  .topbar-nav a:is(:hover,:focus-visible) { color: #926324; translate: 0 -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-list a, .project-card { transition: none; }
+  .project-card:hover { transform: none; }
+}
