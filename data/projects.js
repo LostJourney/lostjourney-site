@@ -1,31 +1,88 @@
-// 새 프로젝트를 추가하려면 이 배열에 객체 하나만 추가하면
-// /projects 목록과 /projects/[slug] 상세 페이지에 자동으로 반영됩니다.
-//
-// slug        : URL에 쓰일 고유 값 (영문 소문자 + 하이픈, 공백 금지)
-// title       : 프로젝트 이름
-// year        : 제작 시작 연도 (숫자, 예: 2026)
-// month       : 제작 시작 월 (숫자 1~12, 예: 3)
-// status      : 개발 상태 문구 (예: '개발 중', '완료', '보류', '계획 중')
-// version     : 버전 문구 (예: 'v0.3.0') — 상세 페이지에만 표시
-// tags        : 카드에 보여줄 태그 배열. 종류(앱/웹/게임 등), 플랫폼, 제작 엔진,
-//               사용 언어 등 자유롭게 섞어서 넣으면 됩니다.
-// screenshots : 상세 페이지 상단에 스토어 미리보기처럼 보여줄 이미지 URL 배열.
-//               이미지 링크(또는 /public 폴더 기준 경로)를 순서대로 넣으면 됩니다.
-//               비워두면(빈 배열) 이 영역은 아예 표시되지 않습니다.
-// description : 상세 페이지 본문 문단 배열 (문단마다 문자열 하나)
-// links       : [{ label, href }] 형태의 링크 배열 (깃허브, 상품 페이지, 제작 일지 등)
-
-// 실제 스크린샷을 준비하기 전, screenshots 배열 자리에 어떤 이미지가 들어갈지
-// 미리 보여주는 회색 예시 박스입니다. 실제 이미지 URL로 교체하면 사라집니다.
-function placeholderImage(label) {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='360' height='780'>
-    <rect width='100%' height='100%' fill='#E7E3D8'/>
-    <text x='50%' y='50%' font-family='sans-serif' font-size='26' fill='#8A8C82' text-anchor='middle' dominant-baseline='middle'>${label}</text>
-  </svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
-
 export const projects = [
+  {
+    slug: 'healing-farm', title: '힐링팜', year: 2023, month: 10,
+    featured: true,
+    status: '2023 국제농업박람회 외주',
+    tags: ['Unity 2021.3', 'C#', 'WebGL'],
+    description: ['2023 국제농업박람회를 위해 제작한 1인칭 농장 체험 게임입니다. 농장을 돌아다니며 사과를 수확하고, 음악을 들으며 차를 마시거나 꽃길을 산책할 수 있습니다. Unity Play에는 HealingGame이라는 이름으로 공개했습니다.'],
+    features: [
+      ['농장 탐색', '키보드 입력을 CharacterController의 이동으로 변환하고 마우스로 시선을 돌립니다. 체험 구역에 들어가면 F 키로 활동을 시작할 수 있습니다.'],
+      ['사과 수확', '호스를 들고 내려놓는 동작과 열매를 수확하는 과정을 나눴습니다. 사과를 따면 나무에서 열매가 사라지고 수확한 사과가 화면에 하나씩 표시됩니다.'],
+      ['찻자리와 꽃길', '선택한 차에 맞춰 잔 속 재질의 색을 바꿉니다. 꽃 설명이나 음악 선택 화면을 열 때는 캐릭터 이동을 멈추고 커서 잠금을 풀어 메뉴를 조작할 수 있게 했습니다.'],
+    ],
+    links: [
+      { label: 'Unity Play에서 게임 열기', href: 'https://play.unity.com/en/games/a81fc074-1e89-4a22-9258-dc6e2a655f41/healinggame' },
+      { label: '박람회 현장 사진 · 뉴스1', href: 'https://n.news.naver.com/article/421/0007106045?lfrom=kakao' },
+    ],
+  },
+  {
+    slug: 'word-quiz', title: '스마트보드 영단어 퀴즈', year: 2023, month: 7,
+    featured: true,
+    status: '체험형 학습 게임',
+    tags: ['Unreal Engine 4.27', 'Blueprint', 'UMG'],
+    description: [
+      '화면에 영단어가 나오면 두 보기 중 정답이 있는 쪽의 스마트보드를 밟습니다. 압력 스위치로 답을 입력하고, 맞힌 결과를 점수로 확인하는 퀴즈입니다.',
+      '저는 퀴즈 게임 개발을 맡았습니다. 인하대학교 교수님이 제공한 AI를 활용하고, 압력 발판을 별도로 제작하는 하드웨어 담당자와 협업해 발판의 좌우 입력을 게임의 답안 선택에 연결했습니다.',
+      '플래닛메타는 2023년 10월 서울 코엑스에서 열린 코리아 메타버스 페스티벌(KMF 2023)에서 이 게임을 포함한 XR 교육 시스템을 선보였습니다.',
+    ],
+    features: [
+      ['압력 입력 확인', '좌우 입력을 구분하고 압력이 최소 기준을 넘었는지 확인하는 화면을 만들었습니다. 퀴즈 화면에는 왼쪽과 오른쪽에 각각 보기를 배치했습니다.'],
+      ['단어 데이터 관리', '영단어와 한국어 뜻, 품사, 등급, 보기 정보를 CSV로 정리했습니다. 블루프린트에서 데이터 테이블의 행을 읽어 문제에 사용할 단어를 가져옵니다.'],
+      ['챕터와 결과 표시', '챕터 선택과 퀴즈 진행 화면을 분리했습니다. UMG 위젯으로 시간과 점수를 표시하고 정답과 오답에 따라 다른 피드백을 보여 줍니다.'],
+    ],
+    links: [
+      { label: '영단어 게임 체험 사진 · 동아일보', href: 'https://www.donga.com/news/Economy/article/all/20231017/121709783/1' },
+      { label: '전시와 지원 사업 · 빅터뉴스', href: 'https://www.bigtanews.co.kr/article/view/big202310160020' },
+    ],
+  },
+  {
+    slug: 'zep-recycling', title: 'ZEP 환경교육 미니게임', year: 2022, month: 12,
+    featured: true,
+    status: '첫 실무 프로젝트',
+    tags: ['Unity', 'C#', 'WebGL', 'ZEP'],
+    description: ['대구광역시유아교육진흥원의 ZEP 체험 공간에서 플레이하는 환경교육 미니게임 두 편을 제작했습니다. Unity 게임을 WebGL로 빌드해 GitHub Pages에 올렸습니다.'],
+    gallery: [
+      ['/projects/zep/space.png', 'ZEP 체험관 안에 나란히 배치된 쓰레기 낚기와 분리배출 체험 공간'],
+      ['/projects/zep/fishing-start.png', '지구를 살려라 · 시작 화면'],
+      ['/projects/zep/fishing.png', '낚싯대로 물 위의 쓰레기 수거'],
+      ['/projects/zep/sorting-start.png', '우리는 지구환경 지킴이! · 시작 화면'],
+      ['/projects/zep/sorting.png', '쓰레기의 재질에 맞는 수거함 선택'],
+    ],
+    features: [
+      ['지구를 살려라', '마우스를 움직이면 낚싯대가 따라옵니다. 클릭한 화면 좌표를 게임 안의 좌표로 바꾸고 Physics2D.Raycast로 어떤 쓰레기를 낚았는지 판정합니다.', 'GarbageCollector1226'],
+      ['우리는 지구환경 지킴이!', '무작위 순서로 나오는 쓰레기를 보고 종이, 플라스틱, 캔, 비닐 중 알맞은 수거함을 고릅니다. 선택 결과를 화면과 효과음으로 알려 줍니다.', 'GarbageSeparater1226'],
+    ],
+    links: [{ label: 'ZEP 체험관 방문', href: 'https://zep.us/play/2mMeRn' }],
+  },
+  {
+    slug: 'blueprint-action', title: '블루프린트 3D 액션 RPG', year: 2023,
+    status: 'SGA 포트폴리오',
+    tags: ['Unreal Engine 4.27', 'Blueprint', 'Behavior Tree'],
+    description: ['서울게임아카데미에서 블루프린트로 만든 3인칭 액션 게임입니다. 해안가에서 필드 몬스터와 싸우며 레벨을 올린 뒤 절벽 위에서 보스와 맞섭니다.'],
+    features: [
+      ['검술과 스킬', '공중 공격과 지상 연속 공격에 애니메이션 몽타주를 사용했습니다. 원거리 스킬은 블루프린트의 투사체 이동 컴포넌트로 구현했습니다.'],
+      ['몬스터 행동', '비헤이비어 트리로 순찰과 추적, 공격을 나눴습니다. 보스는 전투 구역에 들어가거나 시야에 포착된 플레이어를 상대로 화염구와 범위 공격을 사용합니다.'],
+      ['성장과 전투 정보', '레벨이 오르면 공격력과 최대 마나가 증가합니다. 미니맵에 주변 적의 위치를 표시하고, 가까워진 적의 머리 위에는 체력 바를 띄웠습니다.'],
+    ],
+    gallery: [
+      ['/projects/action/22.jpg', '00:22 · 해안가 필드 전투'],
+      ['/projects/action/140.jpg', '02:20 · 투사체 스킬'],
+      ['/projects/action/290.jpg', '04:50 · 절벽 위 보스전'],
+    ],
+    links: [],
+  },
+  {
+    slug: 'isaac-study', title: '아이작의 번제 모작', year: 2022,
+    status: 'SGA 포트폴리오',
+    tags: ['C++', 'DirectX 11', 'WinAPI', 'FMOD'],
+    description: ['서울게임아카데미에서 C++과 DirectX 11로 만든 2D 게임 모작입니다. 방을 옮겨 다니며 적의 공격을 피하고 눈물 투사체를 쏘는 원작의 전투를 구현했습니다.'],
+    features: [
+      ['방 배치와 전환', '스테이지와 방 정보를 분리하고 방을 무작위로 배치하는 로직을 작성했습니다. 방마다 충돌 영역을 만들고 이동할 때 현재 방 정보를 갱신합니다.'],
+      ['전투와 보스', '플레이어의 이동과 공격, 눈물 투사체, 피격 시 체력 처리를 구현했습니다. 보스 몬스트로의 행동과 화면 출력은 별도 함수로 관리했습니다.'],
+      ['화면과 소리', 'DirectX 11로 텍스처와 애니메이션을 표시하고 FMOD로 소리를 재생했습니다.'],
+    ],
+    links: [],
+  },
   {
     slug: 'todo-quest',
     title: 'To-Do Quest',
@@ -42,28 +99,7 @@ export const projects = [
       '할 일 관리를 RPG 퀘스트로 바꾸는 Flutter 앱입니다. 일간·주간·월간 퀘스트, EXP·골드 보상, 장비와 상점 시스템을 통해 할 일을 완료하는 과정 자체를 게임처럼 만드는 것을 목표로 합니다.',
     ],
     links: [
-      { label: '깃허브', href: '#' },
       { label: '제작 일지', href: '/log' },
-    ],
-  },
-  {
-    // 예시 항목입니다. slug, title, description 등을 실제 프로젝트로 교체하세요.
-    slug: 'example-project',
-    title: '여기에 두 번째 프로젝트 이름',
-    year: 2026,
-    month: 1,
-    status: '예시',
-    version: 'v1.0.0',
-    tags: ['웹', '기술 태그', '기술 태그'],
-    screenshots: [placeholderImage('예시 이미지')],
-    description: [
-      '완성한 다른 작업물의 설명을 이 자리에 넣으세요. 어떤 문제를 풀었고 무엇을 사용했는지 간결하게 적으면 충분합니다.',
-      '필요하다면 이렇게 문단을 더 추가할 수 있습니다.',
-    ],
-    links: [
-      { label: '깃허브', href: '#' },
-      { label: '상품 페이지', href: '#' },
-      { label: '제작 일지', href: '#' },
     ],
   },
 ];

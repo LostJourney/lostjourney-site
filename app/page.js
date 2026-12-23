@@ -1,3 +1,4 @@
+import { projects } from '../data/projects';
 import Link from 'next/link';
 
 export default function Home() {
@@ -12,29 +13,20 @@ export default function Home() {
 
       <hr className="section-divider" />
 
-      <div className="eyebrow">Recent log</div>
-      <h2>최근 작업 기록</h2>
+      <div className="eyebrow">Game development</div>
+      <h2>대표 게임</h2>
 
-      <div className="log-entry">
-        <div className="log-meta">
-          <span className="log-date mono">2026.08.20</span>
-          <span className="badge added">추가</span>
+      {projects.filter(project => project.featured).map(({ year, title, description, slug }) => (
+        <div className="log-entry" key={slug}>
+          <div className="log-meta">
+            <time className="log-date mono">{year}</time>
+          </div>
+          <p className="log-title"><Link href={`/projects/${slug}`}>{title}</Link></p>
+          <p className="log-desc">{description[0]}</p>
         </div>
-        <p className="log-title">개인 홈페이지를 Next.js로 다시 제작</p>
-        <p className="log-desc">Tania Rascia, Lynn Fisher 사이트를 참고해 멀티 페이지 구조로 개편했습니다.</p>
-      </div>
-
-      <div className="log-entry">
-        <div className="log-meta">
-          <span className="log-date mono">2026.06.14</span>
-          <span className="badge changed">기록</span>
-        </div>
-        <p className="log-title">강의노트 마이그레이션 (Notion → Obsidian)</p>
-        <p className="log-desc">자료구조·운영체제 노트를 개념 단위로 재구성하고 위키링크로 연결했습니다.</p>
-      </div>
-
+      ))}
       <p>
-        <Link href="/log">전체 로그 보기 →</Link>
+        <Link href="/log">지나온 여정 보기 →</Link>
       </p>
 
       <hr className="section-divider" />

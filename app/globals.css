@@ -368,6 +368,7 @@ p { margin: 0 0 16px; }
 .project-desc { color: var(--ink); font-size: 15px; margin: 0 0 12px; }
 
 .project-links {
+  flex-wrap: wrap;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
   display: flex;
@@ -449,4 +450,19 @@ p { margin: 0 0 16px; }
 .back-link-top {
   margin-top: 0;
   margin-bottom: 24px;
+}
+
+.game-features, .game-gallery { margin: 32px 0; }
+.game-features h3 { margin: 24px 0 6px; }
+.game-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+}
+.game-gallery figure { margin: 0; }
+.game-gallery figure:first-child { grid-column: 1 / -1; }
+.game-gallery img { display: block; width: 100%; border-radius: 8px; }
+.game-gallery figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; word-break: keep-all; }
+@media (max-width: 480px) {
+  .game-gallery { grid-template-columns: 1fr; }
 }

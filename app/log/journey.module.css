@@ -1,0 +1,60 @@
+.journey {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.journey li {
+  scroll-margin-top: 110px;
+  display: grid;
+  grid-template-columns: clamp(80px, 23%, 158px) 1fr;
+  gap: 12px;
+}
+.trail { position: relative; }
+.trail span {
+  position: absolute;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+/* Mirror alternating bends so both ends meet beneath the stones. */
+.path {
+  width: 74%;
+  height: calc(100% + 16px);
+  top: 24px;
+  left: -9%;
+}
+.journey li:nth-child(even) .path { transform: scaleX(-1); }
+.journey li:last-child .path { display: none; }
+.node {
+  width: 43%;
+  left: 1%;
+  top: 32px;
+  aspect-ratio: 297 / 234;
+  transform: translateY(-50%);
+}
+.journey li:nth-child(even) .node { left: 12%; }
+.steps {
+  left: 43%;
+  width: 57%;
+  top: 32px;
+  aspect-ratio: 777 / 171;
+  transform: translateY(-50%) scaleX(-1);
+}
+.journey li:nth-child(even) .steps { left: 54%; width: 46%; }
+.entry { padding-bottom: 44px; }
+.entry time { font-size: 13px; color: #865222; }
+.entry h2 {
+  margin: 4px 0 7px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -.025em;
+}
+.entry p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 520px) {
+  .journey li { gap: 6px; }
+  .entry h2 { font-size: 16px; }
+  .entry p { font-size: 14px; }
+  .entry { padding-bottom: 30px; }
+}

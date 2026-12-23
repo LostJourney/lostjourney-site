@@ -7,9 +7,25 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Launch Chrome against localhost",
-            "url": "http://localhost:3000",
+            "name": "실행 중인 홈페이지 열기 (3013)",
+            "url": "http://127.0.0.1:3013",
             "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "홈페이지 서버 시작 및 Chrome 열기",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/node_modules/next/dist/bin/next",
+            "args": ["dev", "-H", "127.0.0.1", "-p", "3013"],
+            "cwd": "${workspaceFolder}",
+            "console": "internalConsole",
+            "outputCapture": "std",
+            "serverReadyAction": {
+                "pattern": "Ready in",
+                "uriFormat": "http://127.0.0.1:3013",
+                "action": "debugWithChrome",
+                "webRoot": "${workspaceFolder}"
+            }
         }
     ]
 }

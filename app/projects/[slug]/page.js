@@ -26,7 +26,7 @@ export default function ProjectDetail({ params }) {
       </div>
       <div className="project-date-row">
         <span className="project-date mono">
-          {project.year}.{String(project.month).padStart(2, '0')}
+          {project.year}{project.month && '.' + String(project.month).padStart(2, '0')}
         </span>
         <span className="status-badge mono">{project.status}</span>
       </div>
@@ -48,6 +48,41 @@ export default function ProjectDetail({ params }) {
         <p className="project-desc" key={i}>{paragraph}</p>
       ))}
 
+      {project.features && (
+        <section className="game-features">
+          <h2>주요 기능과 구현</h2>
+          <div className="tag-list-sm">
+            {project.tags.map(tag => <span key={tag} className="tag-chip">{tag}</span>)}
+          </div>
+          {project.features.map(([name, detail, repository]) => (
+            <div key={name}>
+              <h3>{name}</h3>
+              <p className="project-desc">{detail}</p>
+              {repository && (
+                <div className="project-links">
+                  <a href={`https://poisonsnail.github.io/${repository}/`} aria-label={`${name} 게임 열기`}>게임 열기 →</a>
+                  <a href={`https://github.com/poisonsnail/${repository}`} aria-label={`${name} GitHub 저장소`}>GitHub →</a>
+                </div>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+      {project.gallery && (
+        <section>
+          <h2>게임 화면</h2>
+          <div className="game-gallery">
+            {project.gallery.map(([file, caption]) => (
+              <figure key={file}>
+                <a href={file}>
+                  <img src={file} alt={caption} />
+                </a>
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="project-links">
         {project.links.map((link) => (
           <a key={link.label} href={link.href}>{link.label} →</a>
