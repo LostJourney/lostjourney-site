@@ -11,7 +11,7 @@ export default function LogPage() {
       <h1>지나온 여정</h1>
       <ol className={styles.journey} role="list">
         {logEntries.map(({ date, title, desc, project }) => (
-          <li id={project} key={date + title}>
+          <li data-journey-stop="" id={project} key={date + title}>
             <div className={styles.trail} aria-hidden="true">
               <span className={styles.path} />
               <span className={styles.node} />

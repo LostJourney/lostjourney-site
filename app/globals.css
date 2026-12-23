@@ -630,8 +630,8 @@ p { margin: 0 0 16px; }
   .vista { animation: landscape-in .65s ease-out; }
   .content { animation: drift-in .42s ease-out; }
   .awaiting-entry:not(:focus-within) { opacity: 0; }
-  .arriving {
-    animation: drift-in .72s cubic-bezier(.22,.7,.3,1) var(--arrival-delay) backwards;
+  .arriving:not([data-journey-stop]) {
+    animation: drift-in .72s cubic-bezier(.22,.7,.3,1) calc(var(--arrival-index) * 110ms) backwards;
   }
   .arriving:focus-within {
     animation-duration: 0s;

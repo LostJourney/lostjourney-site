@@ -19,7 +19,7 @@ export default function PageMotion({ children }) {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        target.style.setProperty('--arrival-delay', Math.min(index++, 5) * 110 + 'ms');
+        target.style.setProperty('--arrival-index', Math.min(index++, 5));
         target.classList.replace('awaiting-entry', 'arriving');
       }
     });

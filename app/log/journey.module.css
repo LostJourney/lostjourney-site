@@ -62,6 +62,52 @@
   letter-spacing: -.025em;
 }
 .entry p { margin: 0; font-size: 15px; color: var(--muted); }
+
+@keyframes tracePath {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+@keyframes lightStar {
+  from { opacity: 0; }
+  35% {
+    opacity: 1;
+    box-shadow: 0 0 0 5px #ffdb8038, 0 0 22px 5px #ffc354a8;
+  }
+}
+/* Reveal the five prints at the gaps in the 108-unit SVG. */
+@keyframes walk {
+  0%   { clip-path: inset(0 100% 0 0); }
+  20%  { clip-path: inset(0 82% 0 0); }
+  40%  { clip-path: inset(0 62% 0 0); }
+  60%  { clip-path: inset(0 42% 0 0); }
+  80%  { clip-path: inset(0 23% 0 0); }
+  100% { clip-path: inset(0); }
+}
+@keyframes showRecord {
+  from { opacity: 0; translate: -8px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey li:global(.arriving) {
+    --stride: 420ms;
+    --start: calc(var(--arrival-index) * var(--stride));
+  }
+  .journey li:global(.arriving) .path {
+    animation: tracePath var(--stride) ease-in-out var(--start) backwards;
+  }
+  .journey li:global(.arriving) .node {
+    animation: lightStar 850ms ease-out var(--start) backwards;
+  }
+  .journey li:global(.arriving) .steps {
+    animation: walk 500ms step-end var(--start) backwards;
+  }
+  .journey li:global(.arriving) .entry {
+    animation: showRecord 400ms ease-out calc(var(--start) + 500ms) backwards;
+  }
+  .journey li:global(.arriving):focus-within .entry {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}
 @media (max-width: 520px) {
   .journey li { gap: 6px; }
   .entry h2 { font-size: 16px; }
