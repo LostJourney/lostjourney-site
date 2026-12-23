@@ -1,6 +1,7 @@
 export const projects = [
   {
     slug: 'healing-farm', title: '힐링팜', year: 2023, month: 10,
+    summary: '사과를 수확하고 꽃길을 걷는 1인칭 농장 체험 게임입니다. 2023 국제농업박람회를 위해 만들었습니다.',
     featured: true,
     status: '2023 국제농업박람회 외주',
     tags: ['Unity 2021.3', 'C#', 'WebGL'],
@@ -17,6 +18,7 @@ export const projects = [
   },
   {
     slug: 'word-quiz', title: '스마트보드 영단어 퀴즈', year: 2023, month: 7,
+    summary: '스마트보드의 왼쪽과 오른쪽을 밟아 영어 단어의 뜻을 맞히는 체험형 퀴즈입니다.',
     featured: true,
     status: '체험형 학습 게임',
     tags: ['Unreal Engine 4.27', 'Blueprint', 'UMG'],
@@ -37,6 +39,7 @@ export const projects = [
   },
   {
     slug: 'zep-recycling', title: 'ZEP 환경교육 미니게임', year: 2022, month: 12,
+    summary: '쓰레기를 낚고 알맞은 분리수거함을 고르는 두 편의 환경교육 게임입니다. ZEP 체험관에서 즐길 수 있습니다.',
     featured: true,
     status: '첫 실무 프로젝트',
     tags: ['Unity', 'C#', 'WebGL', 'ZEP'],

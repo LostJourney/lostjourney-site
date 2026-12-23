@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 40">
+  <defs>
+    <g id="print" fill="#b57b3a">
+      <path d="M6 1Q9 2 12 .4C19-2 20 7 14 8Q10 9 6 7Z"/>
+      <path d="M4 1H2C-1 1-1 7 2 7H4Z"/>
+    </g>
+  </defs>
+  <use href="#print" transform="translate(1 14) rotate(12)" opacity=".55"/>
+  <use href="#print" transform="translate(21 27) rotate(4) scale(1 -1)" opacity=".68"/>
+  <use href="#print" transform="translate(43 10) rotate(-11)" opacity=".78"/>
+  <use href="#print" transform="translate(64 20) rotate(-4) scale(1 -1)" opacity=".9"/>
+  <use href="#print" transform="translate(86 4) rotate(13)"/>
+</svg>

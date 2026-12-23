@@ -12,36 +12,46 @@
   gap: 12px;
 }
 .trail { position: relative; }
-.trail span {
-  position: absolute;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
-/* Mirror alternating bends so both ends meet beneath the stones. */
 .path {
-  width: 74%;
-  height: calc(100% + 16px);
-  top: 24px;
-  left: -9%;
+  position: absolute;
+  left: 0;
+  width: 58%;
+  top: 32px;
+  height: 100%;
+  background: url('../../resources/sand-trail.svg') center / 100% 100% no-repeat;
 }
 .journey li:nth-child(even) .path { transform: scaleX(-1); }
 .journey li:last-child .path { display: none; }
 .node {
-  width: 43%;
-  left: 1%;
+  position: absolute;
   top: 32px;
-  aspect-ratio: 297 / 234;
-  transform: translateY(-50%);
+  left: 29%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 3vw, 38px);
+  aspect-ratio: 1;
+  border: 2px solid #fffdf7;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #ffdc84, #c9802c);
+  box-shadow: 0 0 0 1px #e7c383, 0 3px 12px #d4934133;
 }
-.journey li:nth-child(even) .node { left: 12%; }
+.node::after {
+  content: '';
+  width: 73%;
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
 .steps {
-  left: 43%;
-  width: 57%;
-  top: 32px;
-  aspect-ratio: 777 / 171;
-  transform: translateY(-50%) scaleX(-1);
+  position: absolute;
+  top: 33px;
+  right: 0;
+  width: 54%;
+  aspect-ratio: 108 / 40;
+  transform: translateY(-50%);
+  background: url('../../resources/footprints.svg') center / contain no-repeat;
 }
-.journey li:nth-child(even) .steps { left: 54%; width: 46%; }
 .entry { padding-bottom: 44px; }
 .entry time { font-size: 13px; color: #865222; }
 .entry h2 {

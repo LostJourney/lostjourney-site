@@ -1,5 +1,6 @@
 import './globals.css';
 import Nav from '../components/Nav';
+import Landscape from '../components/Landscape';
 
 export const metadata = {
   title: 'LostJourney',
@@ -13,6 +14,7 @@ export default function RootLayout({ children }) {
         <div className="shell">
           <Nav />
           <main className="main">
+            <Landscape />
             <div className="content">{children}</div>
           </main>
         </div>

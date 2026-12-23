@@ -4,17 +4,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import profileImg from '../resources/profile.png';
+import { Shortcuts } from './Contacts';
 
 const PAGES = [
-  { num: '1', href: '/', label: 'Home' },
-  { num: '2', href: '/about', label: 'About me' },
-  { num: '3', href: '/projects', label: 'Projects' },
-  { num: '4', href: '/log', label: 'Log' },
-  { num: '5', href: '/links', label: 'Links' },
+  { href: '/', label: 'Home', icon: 'M3 11 12 3l9 8v10h-6v-7H9v7H3Z' },
+  { href: '/about', label: 'About me', icon: 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0Z' },
+  { href: '/projects', label: 'Projects', icon: 'M3 5h7l2 3h9v12H3Z M3 11h18' },
+  { href: '/log', label: 'Log', icon: 'M5 19a2 2 0 0 1 2-2h12V3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12 M9 8h6 M9 11h4' },
+  { href: '/links', label: 'Links', icon: 'M10 14l4-4 M9 8l3-3a5 5 0 1 1 7 7l-3 3 M8 9l-3 3a5 5 0 1 0 7 7l3-3' },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
+  const current = (href) => pathname === href || pathname.startsWith(href + '/');
 
   return (
     <>
@@ -32,14 +34,14 @@ export default function Nav() {
             />
             <Link href="/" className="brand mono">LostJourney</Link>
           </div>
-          <div className="brand-tag">"Learn, Create, Dream"</div>
+          <div className="brand-tag">Learn, Create, Dream</div>
           <ul className="nav-list">
             {PAGES.map((p) => {
-              const active = pathname === p.href;
+              const active = current(p.href);
               return (
                 <li key={p.href}>
-                  <Link href={p.href} className={active ? 'active' : ''}>
-                    <span className="nav-num">{p.num}</span>
+                  <Link href={p.href} aria-current={active ? 'page' : undefined} className={active ? 'active' : ''}>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={p.icon} /></svg>
                     {p.label}
                   </Link>
                 </li>
@@ -47,7 +49,7 @@ export default function Nav() {
             })}
           </ul>
         </div>
-        <div className="version-tag">site v1.0.0 · 2026</div>
+        <Shortcuts />
       </aside>
 
       {/* 모바일 상단 바 */}
@@ -61,10 +63,11 @@ export default function Nav() {
             height={28}
           />
           <Link href="/" className="brand mono">LostJourney</Link>
+          <Shortcuts />
         </div>
         <nav className="topbar-nav">
           {PAGES.map((p) => (
-            <Link key={p.href} href={p.href}>
+            <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
               {p.label}
             </Link>
           ))}

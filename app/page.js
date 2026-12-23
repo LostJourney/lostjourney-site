@@ -4,26 +4,24 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <>
-      <div className="eyebrow">HOME</div>
-      <h1>안녕하세요! LostJourney입니다</h1>
-      <p>
-        주니어 게임 개발자 지망생입니다.<br />
-        이 사이트는 제가 무엇을 만들고 있고, 무엇을 배우고 있는지 기록하는 공간입니다.
-      </p>
+      <header className="welcome">
+        <div className="eyebrow">Game developer portfolio</div>
+        <h1>LostJourney</h1>
+        <p>게임 개발자를 꿈꾸며, 배우고 만든 것들을 기록합니다.</p>
+        <Link href="/about">자기소개 보기 <span aria-hidden="true">→</span></Link>
+      </header>
 
-      <hr className="section-divider" />
+      <div className="section-title">
+        <h2>대표 게임</h2>
+        <Link href="/projects">전체 작업물 →</Link>
+      </div>
 
-      <div className="eyebrow">Game development</div>
-      <h2>대표 게임</h2>
-
-      {projects.filter(project => project.featured).map(({ year, title, description, slug }) => (
-        <div className="log-entry" key={slug}>
-          <div className="log-meta">
-            <time className="log-date mono">{year}</time>
-          </div>
-          <p className="log-title"><Link href={`/projects/${slug}`}>{title}</Link></p>
-          <p className="log-desc">{description[0]}</p>
-        </div>
+      {projects.filter(project => project.featured).map(({ year, title, summary, slug }) => (
+        <Link className="game-row" key={slug} href={`/projects/${slug}`}>
+          <time className="mono">{year}</time>
+          <div><h3>{title}</h3><p>{summary}</p></div>
+          <span aria-hidden="true">↗</span>
+        </Link>
       ))}
       <p>
         <Link href="/log">지나온 여정 보기 →</Link>

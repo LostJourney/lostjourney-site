@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 180" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sand">
+      <stop stop-color="#efd09c"/><stop offset=".48" stop-color="#ffedc7"/><stop offset="1" stop-color="#efc584"/>
+    </linearGradient>
+    <path id="bend" d="M50 0 C50 44 18 54 25 93 S50 136 50 180"/>
+  </defs>
+  <g fill="none">
+    <use href="#bend" stroke="#f9edcf" stroke-width="34"/>
+    <use href="#bend" stroke="url(#sand)" stroke-width="24"/>
+    <use href="#bend" stroke="#fff6da" stroke-width="3" transform="translate(-7 0)"/>
+  </g>
+  <g fill="#c7924e" opacity=".65">
+    <circle cx="37" cy="44" r="1.6"/><circle cx="43" cy="40" r="1"/>
+    <circle cx="22" cy="96" r="1.2"/><circle cx="27" cy="102" r="1.6"/>
+    <circle cx="49" cy="151" r="1.4"/><circle cx="44" cy="145" r="1"/>
+  </g>
+  <path fill="#afaf71" d="M46 85Q38 79 40 70Q46 75 46 85Q47 69 57 67Q55 78 46 85Q54 78 60 81Q52 86 46 85Z"/>
+  <path fill="#dfb466" d="M19 124l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+</svg>
