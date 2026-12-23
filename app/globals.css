@@ -549,3 +549,28 @@ p { margin: 0 0 16px; }
 .vista[data-scene="links"] img { object-position: 74% 46%; }
 .vista[data-scene="projects"] img { object-position: 52% 51%; }
 .vista[data-scene="log"] img { object-position: 63% 59%; }
+.route { margin:42px 0 0 10px; }
+.route section { position:relative; padding:0 0 52px 32px; scroll-margin-top:110px; }
+.route section:not(:last-child)::before { content:''; position:absolute; top:25px; bottom:5px; left:0; border-left:2px dotted #dfc590; }
+.route .eyebrow::before { position:absolute; left:-10px; width:22px; text-align:center; font:22px/1 Georgia; }
+.route .section-title { margin:0 0 20px; }
+.traveler { display:flex; align-items:center; gap:26px; }
+.traveler img { border-radius:50%; object-fit:cover; box-shadow:0 0 0 4px white,0 0 0 5px #e5ce9f; }
+.traveler h2,.traveler p { margin:0 0 10px; }
+.traveler a { font-size:15px; }
+.postcards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.postcards a { color:var(--ink); }
+.postcards svg { display:block; width:100%; border-radius:14px; }
+.postcards h3 { font-size:18px; margin:14px 0 6px; }
+.postcards p { font-size:15px; margin:0; color:var(--muted); }
+.postcards a:hover { text-decoration:none; }
+.postcards a:hover h3 { text-decoration:underline; color:var(--accent-blue); }
+.milestone { display:grid; grid-template-columns:92px 1fr; border-bottom:1px solid var(--line); padding:14px 0; }
+.milestone time { color:#926324; font-size:14px; padding-top:2px; }
+@media(max-width:650px),(min-width:821px) and (max-width:980px) {
+  .route section { padding:0 0 36px 20px; }
+  .traveler { display:block; }
+  .traveler img { width:60px; height:60px; margin:6px 0 12px; }
+  .postcards { grid-template-columns:1fr; gap:28px; }
+  .milestone { grid-template-columns:1fr; gap:4px; }
+}

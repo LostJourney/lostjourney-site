@@ -87,6 +87,33 @@ export const projects = [
     links: [],
   },
   {
+    slug: 'culturefit', title: '컬쳐핏 · CultureFit', year: 2026, month: 6,
+    status: '창업캡스톤디자인 · 4인 팀',
+    tags: ['UX/UI', 'HTML', 'CSS', 'JavaScript', 'localStorage'],
+    description: [
+      '동네의 작은 행사를 찾고 방문 계획까지 세울 수 있는 웹 프로토타입입니다. 명지전문대학 창업캡스톤디자인 수업에서 네 전공의 학생이 모여 만든 팀 ‘에너자이조’의 프로젝트입니다.',
+      '산업체 멘토링을 계기로 팀에서 구글 설문을 진행했습니다. 응답자 36명 중 25명(69.4%)이 최근 1년간 지역 축제에 참여하지 않았다고 답했습니다. 행사 정보와 교통 정보를 찾기 어렵다는 의견을 반영해, 행사 소개와 찾아가는 방법을 한 화면에 모았습니다.',
+      '저는 UX/UI 디자인과 웹 개발에 참여했습니다. 웹사이트의 기본 구조를 만들고 메인 화면의 디자인과 지도 표시를 다듬었습니다.',
+    ],
+    features: [
+      ['행사 탐색과 방문 준비', '관심사별로 행사를 찾고 마음에 드는 행사를 찜할 수 있습니다. 상세 화면에서는 일정과 장소, 교통편, 주차 정보와 주변 상권을 탭으로 나눠 보여줍니다.'],
+      ['주최자 등록과 관리자 승인', '주최자가 행사를 등록하면 관리자가 검토하고 승인한 뒤 목록에 공개하는 흐름을 구현했습니다. 등록 정보와 찜 목록은 같은 브라우저의 로컬 저장소에 보관됩니다.'],
+      ['추천 화면 시연', '승인된 행사 데이터를 이용해 추천 화면을 구성했습니다. 개인화 AI 모델과 서버 연동은 향후 과제로 남겼습니다.'],
+    ],
+    links: [{ label: '컬쳐핏에서 행사 둘러보기', href: 'https://lostjourney.github.io/culturefit/' }],
+  },
+  {
+    slug: 'lostjourney-wiki', title: 'LostJourneyWIKI', year: 2026,
+    status: 'UI/UX 수업 · 인터랙티브 위키',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    description: ['Notion, Color Hunt 등 여섯 웹사이트를 소개하는 위키입니다. 방문자가 각 서비스의 특징을 직접 조작해 볼 수 있도록 소개 페이지마다 다른 상호작용을 설계했습니다.'],
+    features: [
+      ['Notion의 블록 조립', '기능별 블록을 캔버스로 끌어다 놓으며 페이지를 구성하는 방식을 체험할 수 있습니다.'],
+      ['Color Hunt의 색상 탐색', '움직이는 양을 클릭하면 해당 색상 팔레트가 펼쳐집니다.'],
+    ],
+    links: [{ label: 'LostJourneyWIKI 둘러보기', href: 'https://cmk2180.dothome.co.kr/' }],
+  },
+  {
     slug: 'todo-quest',
     title: 'To-Do Quest',
     year: 2026,
