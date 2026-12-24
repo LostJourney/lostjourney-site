@@ -30,7 +30,7 @@ export default function Nav() {
               className="brand-avatar"
               width={40}
               height={40}
-              priority
+              preload
             />
             <Link href="/" className="brand mono">LostJourney</Link>
           </div>

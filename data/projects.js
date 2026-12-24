@@ -1,3 +1,12 @@
+import space from '../public/projects/zep/space.png';
+import fishing_start from '../public/projects/zep/fishing-start.png';
+import fishing from '../public/projects/zep/fishing.png';
+import sorting_start from '../public/projects/zep/sorting-start.png';
+import sorting from '../public/projects/zep/sorting.png';
+import action22 from '../public/projects/action/22.jpg';
+import action140 from '../public/projects/action/140.jpg';
+import action290 from '../public/projects/action/290.jpg';
+
 export const projects = [
   {
     slug: 'healing-farm', title: '힐링팜', year: 2023, month: 10,
@@ -45,11 +54,11 @@ export const projects = [
     tags: ['Unity', 'C#', 'WebGL', 'ZEP'],
     description: ['대구광역시유아교육진흥원의 ZEP 체험 공간에서 플레이하는 환경교육 미니게임 두 편을 제작했습니다. Unity 게임을 WebGL로 빌드해 GitHub Pages에 올렸습니다.'],
     gallery: [
-      ['/projects/zep/space.png', 'ZEP 체험관 안에 나란히 배치된 쓰레기 낚기와 분리배출 체험 공간'],
-      ['/projects/zep/fishing-start.png', '지구를 살려라 · 시작 화면'],
-      ['/projects/zep/fishing.png', '낚싯대로 물 위의 쓰레기 수거'],
-      ['/projects/zep/sorting-start.png', '우리는 지구환경 지킴이! · 시작 화면'],
-      ['/projects/zep/sorting.png', '쓰레기의 재질에 맞는 수거함 선택'],
+      [space, 'ZEP 체험관 안에 나란히 배치된 쓰레기 낚기와 분리배출 체험 공간'],
+      [fishing_start, '지구를 살려라 · 시작 화면'],
+      [fishing, '낚싯대로 물 위의 쓰레기 수거'],
+      [sorting_start, '우리는 지구환경 지킴이! · 시작 화면'],
+      [sorting, '쓰레기의 재질에 맞는 수거함 선택'],
     ],
     features: [
       ['지구를 살려라', '마우스를 움직이면 낚싯대가 따라옵니다. 클릭한 화면 좌표를 게임 안의 좌표로 바꾸고 Physics2D.Raycast로 어떤 쓰레기를 낚았는지 판정합니다.', 'GarbageCollector1226'],
@@ -68,9 +77,9 @@ export const projects = [
       ['성장과 전투 정보', '레벨이 오르면 공격력과 최대 마나가 증가합니다. 미니맵에 주변 적의 위치를 표시하고, 가까워진 적의 머리 위에는 체력 바를 띄웠습니다.'],
     ],
     gallery: [
-      ['/projects/action/22.jpg', '00:22 · 해안가 필드 전투'],
-      ['/projects/action/140.jpg', '02:20 · 투사체 스킬'],
-      ['/projects/action/290.jpg', '04:50 · 절벽 위 보스전'],
+      [action22, '00:22 · 해안가 필드 전투'],
+      [action140, '02:20 · 투사체 스킬'],
+      [action290, '04:50 · 절벽 위 보스전'],
     ],
     links: [],
   },
@@ -138,10 +147,6 @@ export const projects = [
     status: '개발 중',
     version: 'v0.3.0',
     tags: ['앱', 'Flutter', 'Android · iOS', 'Dart'],
-    screenshots: [
-      // 'https://example.com/screenshot-1.png',
-      // '/screenshots/todo-quest-1.png',
-    ],
     description: [
       '할 일 관리를 RPG 퀘스트로 바꾸는 Flutter 앱입니다. 일간·주간·월간 퀘스트, EXP·골드 보상, 장비와 상점 시스템을 통해 할 일을 완료하는 과정 자체를 게임처럼 만드는 것을 목표로 합니다.',
     ],

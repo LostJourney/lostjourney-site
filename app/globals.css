@@ -501,7 +501,7 @@ p { margin: 0 0 16px; }
 }
 .game-gallery figure { margin: 0; }
 .game-gallery figure:first-child { grid-column: 1 / -1; }
-.game-gallery img { display: block; width: 100%; border-radius: 8px; }
+.game-gallery img { display: block; height: auto; width: 100%; border-radius: 8px; }
 .game-gallery figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; word-break: keep-all; }
 @media (max-width: 480px) {
   .game-gallery { grid-template-columns: 1fr; }
